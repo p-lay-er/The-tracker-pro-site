@@ -57,7 +57,6 @@ h3 { font-size: 1.0625rem; line-height: 1.35; }
 .chip { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 99px; background: var(--card); font-size: .95rem; }
 .chip[aria-pressed=true] { background: var(--text); border-color: var(--text); color: var(--bg); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
-.pro { display: inline-block; padding: 0 .4rem; border-radius: 6px; background: var(--mark); color: var(--text); font-size: .72rem; font-weight: 600; line-height: 1.5; vertical-align: .1em; }
 
 .nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(18px) saturate(1.6); -webkit-backdrop-filter: blur(18px) saturate(1.6); border-bottom: 1px solid var(--line); }
 .nav-row { display: flex; align-items: center; gap: 1rem; height: 3.75rem; }
@@ -183,15 +182,7 @@ mark.lit { background-size: 100% 100%; }
 .plan ul { margin-top: .9rem; display: grid; gap: .55rem; }
 .plan li { padding-left: 1.5rem; position: relative; }
 .plan li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
-.icon-picker { margin: 1.75rem 0; padding: 0; border: 0; }
-.icon-picker legend { font-weight: 600; padding: 0; }
-.icon-picker > div { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .9rem; }
-.icon-picker label { display: grid; justify-items: center; gap: .4rem; min-width: 4.4rem; font-size: .9rem; cursor: pointer; }
-.icon-picker input { position: absolute; opacity: 0; }
-.icon-picker img { border-radius: 14px; outline: 3px solid transparent; outline-offset: 3px; }
-.icon-picker input:checked + img { outline-color: var(--fill); }
-.icon-picker input:focus-visible + img { outline-color: var(--text); }
-.price { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; }
+.price { display: grid; margin-top: 1.75rem; grid-template-columns: 1fr 1.3fr; gap: 1.5rem 3rem; }
 .price > div:first-child p { margin-top: .4rem; color: var(--muted); }
 #priceControls { display: grid; gap: 1rem; justify-items: start; }
 .segmented { display: inline-flex; padding: .2rem; border-radius: 99px; background: var(--inset); }
@@ -240,9 +231,6 @@ mark.lit { background-size: 100% 100%; }
   .link { flex-wrap: wrap; padding-block: .6rem; }
   .link em { flex-basis: 100%; text-align: left; padding-left: 3.5rem; }
   .nav-row { gap: .5rem; }
-  .icon-picker > div { justify-content: space-between; gap: .25rem; }
-  .icon-picker label { min-width: 0; }
-  .icon-picker img { width: 3.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

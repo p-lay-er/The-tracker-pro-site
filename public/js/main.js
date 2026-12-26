@@ -32,7 +32,6 @@
     const list = () => approved ? [data.pending, ...data.transactions] : data.transactions;
     const signed = t => t.kind === 'expense' ? t.amount : t.kind === 'refund' ? -t.amount : 0;
     const sum = items => items.reduce((total, t) => total + signed(t), 0);
-    const pro = () => el('b', { class: 'pro' }, 'Pro');
 
     function row(t) {
       const category = data.categories[t.category];
@@ -55,7 +54,7 @@
             el('button', { class: 'approve', type: 'button', 'aria-label': 'Approve Zomato', on: { click: approve } }, 'Approve'));
         return [
           el('div', { class: 'pcard hero-total' }, el('span', {}, 'December spend'), el('strong', {}, money(total)),
-            el('small', {}, `Daily allowance ${money(allowance)} `, pro())),
+            el('small', {}, `Daily allowance ${money(allowance)}`)),
           el('div', { class: 'pcard' }, el('h3', {}, 'Needs you'), waiting,
             el('div', { class: 'prow' }, el('div', {}, el('b', {}, data.blocked.title), el('small', {}, 'Blocked, not spent')),
               el('span', { class: 'amount transfer' }, money(data.blocked.amount)))),
@@ -290,7 +289,7 @@
     });
   }
 
-  /* ---------- Data map and icons ---------- */
+  /* ---------- Data map ---------- */
   function setUpDataMap() {
     document.querySelectorAll('[data-link]').forEach(link => {
       const input = link.querySelector('input');
@@ -302,11 +301,6 @@
       input.addEventListener('change', render);
       render();
     });
-  }
-  function setUpIcons() {
-    document.querySelectorAll('input[name=appicon]').forEach(input => input.addEventListener('change', () => {
-      document.querySelectorAll('.js-app-icon').forEach(img => { img.src = `assets/icons/${input.value}.png`; });
-    }));
   }
 
   /* ---------- Google Forms ---------- */
@@ -381,5 +375,5 @@
     $('launchOpen').addEventListener('click', () => openForm($('launchForm'), window.TT_CONFIG.launchForm, 'Launch email sign-up', {}));
   }
 
-  [setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpShots, setUpDataMap, setUpIcons, setUpPrice, setUpLaunch].forEach(start => start());
+  [setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpShots, setUpDataMap, setUpPrice, setUpLaunch].forEach(start => start());
 })();

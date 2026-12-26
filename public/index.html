@@ -29,7 +29,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="wrap nav-row">
-      <a class="brand" href="#top"><img class="js-app-icon" src="assets/icons/default.png" alt="" width="32" height="32">The-tracker</a>
+      <a class="brand" href="#top"><img src="assets/icons/default.png" alt="" width="32" height="32">The-tracker</a>
       <nav aria-label="Main">
         <a href="#try">Try it</a><a href="#banks">Banks</a><a href="#privacy">Privacy</a><a href="#pricing">Free vs Pro</a><a href="#faq">FAQ</a>
       </nav>
@@ -43,11 +43,11 @@
         <h1>Your financial data in your hands, at your fingertips.</h1>
         <p class="lead">TT reads your bank’s emails on your iPhone and turns them into a clear picture of your spending. UPI, cards, refunds and IPO blocks, without typing them in.</p>
         <p class="actions"><a class="button" href="#launch">Tell me when it launches</a><a class="button quiet" href="#try">See how it reads an email</a></p>
-        <p class="note">Free to use, with an optional Pro plan. Needs iOS 26 or later.</p>
+        <p class="note">Free to use. Needs iOS 26 or later.</p>
       </div>
       <div class="phone-column">
         <div class="phone" id="phone" aria-label="Sample TT screens" role="group">
-          <div class="phone-bar"><span>9:41</span><button id="hideAmounts" class="chip needs-js" type="button" aria-pressed="false">Hide amounts <b class="pro">Pro</b></button></div>
+          <div class="phone-bar"><span>9:41</span><button id="hideAmounts" class="chip needs-js" type="button" aria-pressed="false">Hide amounts</button></div>
           <div id="phonePanel" class="phone-panel" role="tabpanel" tabindex="0">
             <h2 class="phone-title">Overview</h2>
             <div class="pcard hero-total"><span>December spend</span><strong>₹6,809</strong></div>
@@ -121,7 +121,7 @@
         <li><h3>You approve the doubtful ones</h3><p>Unclear alerts and unknown senders wait in Needs Approval and change nothing until you say so.</p></li>
         <li><h3>Transfers and refunds sorted</h3><p>Moves between your own accounts and card bill payments are paired. Refunds come off your spending.</p></li>
         <li><h3>Your records, exportable</h3><p>Take everything out as Excel or CSV whenever you want. Exports are free.</p></li>
-        <li><h3>Answers on the device <b class="pro">Pro</b></h3><p>Ask about your spending with on-device AI. Totals are always calculated by code, never by the AI.</p></li>
+        <li><h3>Answers on the device</h3><p>Ask about your spending with on-device AI. Totals are always calculated by code, never by the AI.</p></li>
       </ul>
     </section>
 
@@ -150,10 +150,10 @@
       <h2>Where your data goes</h2>
       <p class="sub">Every connection TT can make. The optional ones start off, so switch them on to see what moves.</p>
       <div class="datamap">
-        <div class="hub"><img class="js-app-icon" src="assets/icons/default.png" alt="" width="60" height="60"><strong>Your iPhone</strong><span>Reading, sorting, totals and exports all happen here.</span></div>
+        <div class="hub"><img src="assets/icons/default.png" alt="" width="60" height="60"><strong>Your iPhone</strong><span>Reading, sorting, totals and exports all happen here.</span></div>
         <ul class="links">
           <li class="link on"><span class="wire" aria-hidden="true"></span><div><strong>Your mailbox</strong><span>TT reads one folder over an encrypted connection.</span></div><em>Always, if you connect email</em></li>
-          <li class="link" data-link><span class="wire" aria-hidden="true"></span><div><strong>Your private iCloud <b class="pro">Pro</b></strong><span data-off="Off. Nothing is sent." data-on="Your records sync between your own devices.">Optional. Your records sync between your own devices.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="iCloud Sync"></li>
+          <li class="link" data-link><span class="wire" aria-hidden="true"></span><div><strong>Your private iCloud</strong><span data-off="Off. Nothing is sent." data-on="Your records sync between your own devices.">Optional. Your records sync between your own devices.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="iCloud Sync"></li>
           <li class="link" data-link><span class="wire" aria-hidden="true"></span><div><strong>Hugging Face</strong><span data-off="Off. Nothing is downloaded." data-on="Sends an AI model file to your iPhone. None of your data goes back.">Optional. Sends an AI model file; none of your data goes back.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="AI model download"></li>
           <li class="link" data-link><span class="wire" aria-hidden="true"></span><div><strong>Sign-in provider</strong><span data-off="Off. You don’t need an account." data-on="Confirms who you are. TT keeps your name and email on the iPhone.">Optional. Confirms who you are; you don’t need an account.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="Sign-in"></li>
           <li class="link never"><span class="wire" aria-hidden="true"></span><div><strong>A developer server</strong><span>There isn’t one.</span></div><em>Never</em></li>
@@ -169,7 +169,6 @@
         <div class="plan"><h3>Free</h3><ul><li>Automatic bank email import</li><li>Manual entry, blocked funds and approvals</li><li>Transfer pairing and refund matching</li><li>Cards, billing cycles and milestones</li><li>Excel and CSV export</li><li>Basic widgets and Siri questions</li><li>App Lock and Erase All Data</li></ul></div>
         <div class="plan is-pro"><h3>TT Pro</h3><ul><li>Monthly and category budgets</li><li>Discreet Mode to hide every amount</li><li>Private iCloud Sync</li><li>Live balances, card dues and limits</li><li>Upcoming bills and subscriptions</li><li>Deep Analytics, AI briefings and questions</li><li>Trips, foreign currency and business claims</li><li>Encrypted backups, Pro widgets and app icons</li></ul></div>
       </div>
-      <fieldset class="icon-picker needs-js"><legend>Try the app icons <b class="pro">Pro</b></legend><div><label><input type="radio" name="appicon" value="default" checked><img src="assets/icons/default.png" alt="" width="60" height="60"><span>Default</span></label><label><input type="radio" name="appicon" value="midnight"><img src="assets/icons/midnight.png" alt="" width="60" height="60"><span>Midnight</span></label><label><input type="radio" name="appicon" value="mint"><img src="assets/icons/mint.png" alt="" width="60" height="60"><span>Mint</span></label><label><input type="radio" name="appicon" value="mono"><img src="assets/icons/mono.png" alt="" width="60" height="60"><span>Mono</span></label><label><input type="radio" name="appicon" value="saffron"><img src="assets/icons/saffron.png" alt="" width="60" height="60"><span>Saffron</span></label></div></fieldset>
 
       <div id="price" class="price">
         <div><h3>What would you pay for TT Pro?</h3><p>The price isn’t set yet. Your answer helps decide it.</p></div>
@@ -202,8 +201,7 @@
       <details><summary>Do I give TT my normal email password?</summary><p>No. You create an App Password with your email provider and TT keeps it in the iOS Keychain. An App Password still opens the whole mailbox, but TT reads only the one folder you choose and never moves, deletes or marks emails as read.</p></details>
       <details><summary>Does it work without Gmail?</summary><p>Yes, with any mailbox that supports IMAP. The difference is trust: TT adds bank emails by itself only when Gmail confirms the sender. With a custom IMAP server, every bank email waits for your approval. You can also skip email and add spending by hand.</p></details>
       <details><summary>Can it read my SMS messages?</summary><p>No. TT works from bank emails and manual entry only.</p></details>
-      <details><summary>Will my data sync between devices?</summary><p>Only if you turn on iCloud Sync, which is part of TT Pro. It uses your own private iCloud, so the developer can’t see it.</p></details>
-      <details><summary>What happens if I stop paying for Pro?</summary><p>The free features keep working, and restoring a backup is always free.</p></details>
+      <details><summary>Will my data sync between devices?</summary><p>Only if you turn on iCloud Sync. It uses your own private iCloud, so the developer can’t see it.</p></details>
       <details><summary>When does it launch?</summary><p>There’s no date yet. TT will need an iPhone with iOS 26 or later.</p></details>
       <p>Something else? <a href="https://www.linkedin.com/in/lay-p/" target="_blank" rel="noopener noreferrer">Message Lay on LinkedIn</a> or <a href="https://github.com/p-lay-er/The-tracker-pro-site/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
     </section>

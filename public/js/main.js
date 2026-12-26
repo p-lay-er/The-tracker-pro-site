@@ -263,6 +263,7 @@
       video.src = `assets/clips/${button.dataset.clip}.mp4`;
       video.poster = `assets/clips/${button.dataset.clip}.webp`;
       video.setAttribute('aria-label', button.querySelector('strong').textContent);
+      button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
       play();
     }));
     let started = false;

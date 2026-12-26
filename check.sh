@@ -24,7 +24,7 @@ class Page(HTMLParser):
             if name == 'style' or name.startswith('on'): self.problems.append(f'inline {name} on <{tag}>')
         if tag == 'style' or (tag == 'script' and 'src' not in a): self.problems.append(f'inline <{tag}>')
         if tag == 'a' and a.get('target') == '_blank' and 'noopener' not in a.get('rel', ''): self.problems.append('new-tab link without noopener')
-        for name in ('src', 'href'):
+        for name in ('src', 'href', 'poster'):
             if name in a: self.refs.append((tag, a.get('rel', ''), a[name]))
 
 pages = {p.name: Page(p.read_text()) for p in root.glob('*.html')}

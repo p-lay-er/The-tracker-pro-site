@@ -2,7 +2,7 @@
 <html lang="en-IN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src https://docs.google.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; frame-src https://docs.google.com; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>The-tracker (TT): expense tracking from your bank emails</title>
@@ -125,24 +125,45 @@
       </ul>
     </section>
 
+    <section id="action" class="band"><div class="wrap">
+      <h2>See TT in action</h2>
+      <p class="sub">Short recordings of the app, using made-up data. No sound.</p>
+      <div class="clips">
+        <video id="clip" class="clip" src="assets/clips/email.mp4" poster="assets/clips/email.webp" width="590" height="1280" controls muted playsinline preload="none" aria-label="A bank email becomes a transaction"></video>
+        <ul id="clipList" class="clip-list needs-js">
+          <li><button type="button" data-clip="email" aria-pressed="true"><strong>A bank email becomes a transaction</strong><small>A sample email arrives, and TT adds it and updates your total.</small></button></li>
+          <li><button type="button" data-clip="approve" aria-pressed="false"><strong>Approve the doubtful ones</strong><small>Check the category, then approve them together.</small></button></li>
+          <li><button type="button" data-clip="ask" aria-pressed="false"><strong>Ask about your spending</strong><small>On-device AI answers; TT’s code does the maths. Wait shortened.</small></button></li>
+          <li><button type="button" data-clip="insights" aria-pressed="false"><strong>See where it went</strong><small>Categories, cards, daily spend and budgets for the month.</small></button></li>
+          <li><button type="button" data-clip="discreet" aria-pressed="false"><strong>Hide every amount</strong><small>One tap before someone looks over your shoulder.</small></button></li>
+        </ul>
+      </div>
+    </div></section>
+
     <section id="screens" class="wrap">
-      <h2>Screens from an early build</h2>
-      <p class="sub">The design has changed since. New ones are on the way.</p>
+      <h2>A closer look</h2>
+      <p class="sub">Real screens from the current build, with made-up data. Tap one to enlarge it.</p>
       <div id="shotFilters" class="chips needs-js" role="group" aria-label="Filter screenshots">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="core" aria-pressed="false">Everyday</button><button type="button" class="chip" data-filter="analytics" aria-pressed="false">Analytics</button><button type="button" class="chip" data-filter="setup" aria-pressed="false">Setup</button><button type="button" class="chip" data-filter="widgets" aria-pressed="false">Widgets</button>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="core" aria-pressed="false">Everyday</button><button type="button" class="chip" data-filter="analytics" aria-pressed="false">Analytics</button><button type="button" class="chip" data-filter="more" aria-pressed="false">Trips, claims and setup</button><button type="button" class="chip" data-filter="widgets" aria-pressed="false">Widgets</button>
       </div>
       <ul id="shots" class="shots" tabindex="0" aria-label="Screenshots">
-        <li data-group="core"><a class="shot" href="assets/screenshots/overview.png"><img src="assets/screenshots/overview.png" alt="Overview screen in TT" width="660" height="1430" loading="lazy"></a><span>Overview</span></li>
-        <li data-group="core"><a class="shot" href="assets/screenshots/transactions.png"><img src="assets/screenshots/transactions.png" alt="Transactions screen in TT" width="660" height="1430" loading="lazy"></a><span>Transactions</span></li>
-        <li data-group="analytics"><a class="shot" href="assets/screenshots/insights.png"><img src="assets/screenshots/insights.png" alt="Insights screen in TT" width="660" height="1430" loading="lazy"></a><span>Insights</span></li>
-        <li data-group="analytics"><a class="shot" href="assets/screenshots/insights-2.png"><img src="assets/screenshots/insights-2.png" alt="Daily spend and budgets screen in TT" width="660" height="1430" loading="lazy"></a><span>Daily spend and budgets</span></li>
-        <li data-group="analytics"><a class="shot" href="assets/screenshots/analytics-1.png"><img src="assets/screenshots/analytics-1.png" alt="AI briefing screen in TT" width="660" height="1430" loading="lazy"></a><span>AI briefing</span></li>
-        <li data-group="analytics"><a class="shot" href="assets/screenshots/analytics-2.png"><img src="assets/screenshots/analytics-2.png" alt="Monthly trends screen in TT" width="660" height="1430" loading="lazy"></a><span>Monthly trends</span></li>
-        <li data-group="analytics"><a class="shot" href="assets/screenshots/analytics-3.png"><img src="assets/screenshots/analytics-3.png" alt="Weekday heatmap screen in TT" width="660" height="1430" loading="lazy"></a><span>Weekday heatmap</span></li>
-        <li data-group="setup"><a class="shot" href="assets/screenshots/settings.png"><img src="assets/screenshots/settings.png" alt="Settings screen in TT" width="660" height="1430" loading="lazy"></a><span>Settings</span></li>
-        <li data-group="setup"><a class="shot" href="assets/screenshots/rules.png"><img src="assets/screenshots/rules.png" alt="Planning and rules screen in TT" width="660" height="1430" loading="lazy"></a><span>Planning and rules</span></li>
-        <li data-group="setup"><a class="shot" href="assets/screenshots/categories.png"><img src="assets/screenshots/categories.png" alt="Categories and budgets screen in TT" width="660" height="1430" loading="lazy"></a><span>Categories and budgets</span></li>
-        <li data-group="widgets"><a class="shot" href="assets/screenshots/widgets.png"><img src="assets/screenshots/widgets.png" alt="Home Screen widgets screen in TT" width="900" height="876" loading="lazy"></a><span>Home Screen widgets</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/overview.webp"><img src="assets/screenshots/overview.webp" alt="Overview screen in TT" width="780" height="1693" loading="lazy"></a><span>Overview</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/transactions.webp"><img src="assets/screenshots/transactions.webp" alt="Transactions screen in TT" width="780" height="1693" loading="lazy"></a><span>Transactions</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/approvals.webp"><img src="assets/screenshots/approvals.webp" alt="Needs approval screen in TT" width="780" height="1693" loading="lazy"></a><span>Needs approval</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/transaction-detail.webp"><img src="assets/screenshots/transaction-detail.webp" alt="Transaction and its email screen in TT" width="780" height="1693" loading="lazy"></a><span>Transaction and its email</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/cards.webp"><img src="assets/screenshots/cards.webp" alt="Cards and accounts screen in TT" width="780" height="1693" loading="lazy"></a><span>Cards and accounts</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/bills.webp"><img src="assets/screenshots/bills.webp" alt="Upcoming bills screen in TT" width="780" height="1693" loading="lazy"></a><span>Upcoming bills</span></li>
+        <li data-group="core"><a class="shot" href="assets/screenshots/overview-dark.webp"><img src="assets/screenshots/overview-dark.webp" alt="Dark mode screen in TT" width="780" height="1693" loading="lazy"></a><span>Dark mode</span></li>
+        <li data-group="analytics"><a class="shot" href="assets/screenshots/insights.webp"><img src="assets/screenshots/insights.webp" alt="Insights screen in TT" width="780" height="1693" loading="lazy"></a><span>Insights</span></li>
+        <li data-group="analytics"><a class="shot" href="assets/screenshots/budgets.webp"><img src="assets/screenshots/budgets.webp" alt="Daily spend and budgets screen in TT" width="780" height="1693" loading="lazy"></a><span>Daily spend and budgets</span></li>
+        <li data-group="analytics"><a class="shot" href="assets/screenshots/ask-ai.webp"><img src="assets/screenshots/ask-ai.webp" alt="AI briefing and questions screen in TT" width="780" height="1693" loading="lazy"></a><span>AI briefing and questions</span></li>
+        <li data-group="analytics"><a class="shot" href="assets/screenshots/trends.webp"><img src="assets/screenshots/trends.webp" alt="Trends screen in TT" width="780" height="1693" loading="lazy"></a><span>Trends</span></li>
+        <li data-group="more"><a class="shot" href="assets/screenshots/trip.webp"><img src="assets/screenshots/trip.webp" alt="Trips in another currency screen in TT" width="780" height="1693" loading="lazy"></a><span>Trips in another currency</span></li>
+        <li data-group="more"><a class="shot" href="assets/screenshots/claims.webp"><img src="assets/screenshots/claims.webp" alt="Business claims screen in TT" width="780" height="1693" loading="lazy"></a><span>Business claims</span></li>
+        <li data-group="more"><a class="shot" href="assets/screenshots/categories.webp"><img src="assets/screenshots/categories.webp" alt="Categories and budgets screen in TT" width="780" height="1693" loading="lazy"></a><span>Categories and budgets</span></li>
+        <li data-group="more"><a class="shot" href="assets/screenshots/rules.webp"><img src="assets/screenshots/rules.webp" alt="Your own rules screen in TT" width="780" height="1693" loading="lazy"></a><span>Your own rules</span></li>
+        <li data-group="more"><a class="shot" href="assets/screenshots/settings.webp"><img src="assets/screenshots/settings.webp" alt="Settings screen in TT" width="780" height="1693" loading="lazy"></a><span>Settings</span></li>
+        <li data-group="widgets"><a class="shot" href="assets/screenshots/widgets.webp"><img src="assets/screenshots/widgets.webp" alt="Home Screen widgets screen in TT" width="780" height="1693" loading="lazy"></a><span>Home Screen widgets</span></li>
       </ul>
     </section>
 
@@ -207,7 +228,7 @@
     </section>
   </main>
   <dialog id="lightbox" class="lightbox" aria-label="Screenshot">
-    <img id="lightboxImage" src="assets/screenshots/overview.png" alt="">
+    <img id="lightboxImage" src="assets/screenshots/overview.webp" alt="">
     <div><button type="button" class="chip" id="lightboxPrev">Previous</button><span id="lightboxCaption"></span><button type="button" class="chip" id="lightboxNext">Next</button><button type="button" class="chip" id="lightboxClose">Close</button></div>
   </dialog>
   <footer class="wrap footer">

@@ -17,4 +17,4 @@ python3 -m http.server 8000 --directory public   # preview at http://localhost:8
 
 - Google Form links are in `public/js/config.js`.
 - `public/js/banks.js` is generated from the app; don't edit it.
-- To replace a screenshot, save the new one under the same name in `public/assets/screenshots/`.
+- Screenshots (`public/assets/screenshots/`, 780 px wide WebP) and recordings (`public/assets/clips/`, silent MP4 plus a WebP first frame) use invented data. To replace one, save the new file under the same name.

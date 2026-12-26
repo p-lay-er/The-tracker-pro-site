@@ -252,6 +252,28 @@
     render();
   }
 
+  /* ---------- Recordings ---------- */
+  function setUpClips() {
+    const video = $('clip');
+    const buttons = [...$('clipList').querySelectorAll('button')];
+    // A browser may refuse to start a video by itself; its own play button still works.
+    const play = () => video.play().catch(() => {});
+    buttons.forEach(button => button.addEventListener('click', () => {
+      press(buttons, button);
+      video.src = `assets/clips/${button.dataset.clip}.mp4`;
+      video.poster = `assets/clips/${button.dataset.clip}.webp`;
+      video.setAttribute('aria-label', button.querySelector('strong').textContent);
+      play();
+    }));
+    let started = false;
+    new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) { video.pause(); return; }
+      if (started || reduced.matches) return;
+      started = true;
+      play();
+    }, { threshold: .6 }).observe(video);
+  }
+
   /* ---------- Screenshots ---------- */
   function setUpShots() {
     const items = [...$('shots').children];
@@ -375,5 +397,5 @@
     $('launchOpen').addEventListener('click', () => openForm($('launchForm'), window.TT_CONFIG.launchForm, 'Launch email sign-up', {}));
   }
 
-  [setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpShots, setUpDataMap, setUpPrice, setUpLaunch].forEach(start => start());
+  [setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpClips, setUpShots, setUpDataMap, setUpPrice, setUpLaunch].forEach(start => start());
 })();

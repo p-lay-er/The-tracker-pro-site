@@ -35,6 +35,8 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 [hidden], html:not(.js) .needs-js { display: none !important; }
+/* iOS or Android, chosen in the top bar. Without JavaScript the page shows iOS. */
+html[data-os=android] [data-for=ios], html:not([data-os=android]) [data-for=android] { display: none !important; }
 
 .wrap { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
 section { padding-block: clamp(3rem, 7vw, 5.5rem); }
@@ -67,6 +69,9 @@ h3 { font-size: 1.0625rem; line-height: 1.35; }
 .nav nav a:hover { color: var(--text); }
 .icon-button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 0; border-radius: 50%; background: none; }
 .icon-button svg { width: 1.25rem; }
+
+.nav .segmented { flex: none; font-size: .9rem; }
+.nav .segmented button { padding: .3rem .8rem; }
 
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
 .hero-copy { display: grid; gap: 1.4rem; }
@@ -154,6 +159,7 @@ mark.lit { background-size: 100% 100%; }
 
 .clips { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; margin-top: 2rem; }
 .clip { display: block; object-fit: cover; height: clamp(18rem, 100svh - 16rem, 38rem); width: auto; aspect-ratio: 590 / 1280; border-radius: 34px; border: 6px solid light-dark(#1b1b1f, #3a3a40); background: #000; }
+.clip-note { margin-top: 1rem; padding: .8rem 1.1rem; border-radius: 14px; background: var(--inset); max-width: 40rem; }
 .clip-list { display: grid; gap: .6rem; }
 .clip-list button { display: grid; gap: .15rem; width: 100%; padding: .9rem 1.2rem; border: 1px solid transparent; border-radius: 18px; background: none; text-align: left; }
 .clip-list button:hover { background: var(--inset); }
@@ -172,7 +178,7 @@ mark.lit { background-size: 100% 100%; }
 .datamap { display: grid; grid-template-columns: 15rem 1fr; margin: 2rem 0 1.5rem; }
 .hub { display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 1.5rem; border-radius: 28px; background: var(--inset); text-align: center; }
 .hub img { border-radius: 14px; }
-.hub span { color: var(--muted); font-size: .92rem; }
+.hub > span { color: var(--muted); font-size: .92rem; }
 .link { display: flex; align-items: center; gap: 1rem; min-height: 5rem; }
 .link > div { flex: 1; }
 .link > div > span { display: block; color: var(--muted); font-size: .95rem; }
@@ -185,6 +191,8 @@ mark.lit { background-size: 100% 100%; }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.75rem; }
 .plan, .price { padding: 1.75rem; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
 .plan.is-pro { background-image: linear-gradient(160deg, var(--glow-a), var(--glow-b)); }
+.plan.wide { grid-column: 1 / -1; }
+.plan.wide ul { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); column-gap: 2rem; }
 .plan h3, .price h3 { font-size: 1.35rem; }
 .plan ul { margin-top: .9rem; display: grid; gap: .55rem; }
 .plan li { padding-left: 1.5rem; position: relative; }
@@ -243,6 +251,12 @@ mark.lit { background-size: 100% 100%; }
   .link { flex-wrap: wrap; padding-block: .6rem; }
   .link em { flex-basis: 100%; text-align: left; padding-left: 3.5rem; }
   .nav-row { gap: .5rem; }
+  .nav-cta { display: none; }
+  .brand { white-space: nowrap; }
+  .nav .segmented button { padding-inline: .6rem; }
+}
+@media (max-width: 22rem) {
+  .brand { font-size: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

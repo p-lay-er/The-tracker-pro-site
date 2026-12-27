@@ -19,6 +19,30 @@
   }
   const press = (buttons, chosen) => buttons.forEach(b => b.setAttribute('aria-pressed', String(b === chosen)));
 
+  /* ---------- iOS or Android ---------- */
+  // Elements marked data-for="ios" or data-for="android" are shown or hidden in styles.css.
+  const root = document.documentElement;
+  const isAndroid = () => root.dataset.os === 'android';
+  const matchesOS = node => !node.dataset.for || node.dataset.for === root.dataset.os;
+  const osListeners = [];
+
+  function setUpOS() {
+    const buttons = [...$('osToggle').children];
+    const mark = () => press(buttons, buttons.find(b => b.dataset.osChoice === root.dataset.os));
+    buttons.forEach(button => button.addEventListener('click', () => {
+      if (button.dataset.osChoice === root.dataset.os) return;
+      // Sections change height, so keep the one being read where it is.
+      const section = [...document.querySelectorAll('main section')].find(s => s.getBoundingClientRect().bottom > 100);
+      const top = section && section.getBoundingClientRect().top;
+      root.dataset.os = button.dataset.osChoice;
+      try { localStorage.setItem('tt-site-os', root.dataset.os); } catch (e) { /* not saved */ }
+      mark();
+      osListeners.forEach(update => update());
+      if (section && scrollY > 0) scrollBy({ top: section.getBoundingClientRect().top - top, behavior: 'instant' });
+    }));
+    mark();
+  }
+
   /* ---------- Sample phone ---------- */
   function setUpPhone() {
     const data = window.TT_SAMPLE;
@@ -28,7 +52,8 @@
     let hidden = false;
     let approved = false;
 
-    const money = n => hidden ? '₹••••' : rupee(n);
+    // Hiding amounts and budgets are Pro features, which the Android app doesn't have.
+    const money = n => hidden && !isAndroid() ? '₹••••' : rupee(n);
     const list = () => approved ? [data.pending, ...data.transactions] : data.transactions;
     const signed = t => t.kind === 'expense' ? t.amount : t.kind === 'refund' ? -t.amount : 0;
     const sum = items => items.reduce((total, t) => total + signed(t), 0);
@@ -54,7 +79,7 @@
             el('button', { class: 'approve', type: 'button', 'aria-label': 'Approve Zomato', on: { click: approve } }, 'Approve'));
         return [
           el('div', { class: 'pcard hero-total' }, el('span', {}, 'December spend'), el('strong', {}, money(total)),
-            el('small', {}, `Daily allowance ${money(allowance)}`)),
+            isAndroid() ? null : el('small', {}, `Daily allowance ${money(allowance)}`)),
           el('div', { class: 'pcard' }, el('h3', {}, 'Needs you'), waiting,
             el('div', { class: 'prow' }, el('div', {}, el('b', {}, data.blocked.title), el('small', {}, 'Blocked, not spent')),
               el('span', { class: 'amount transfer' }, money(data.blocked.amount)))),
@@ -136,6 +161,7 @@
       $('hideAmounts').setAttribute('aria-pressed', String(hidden));
       render();
     });
+    osListeners.push(render);
     render();
   }
 
@@ -283,11 +309,15 @@
     let index = 0;
     const visible = () => items.filter(item => !item.hidden);
 
-    filters.forEach(button => button.addEventListener('click', () => {
+    function filter(button) {
       press(filters, button);
-      items.forEach(item => { item.hidden = button.dataset.filter !== 'all' && item.dataset.group !== button.dataset.filter; });
+      const group = button.dataset.filter;
+      items.forEach(item => { item.hidden = !matchesOS(item) || (group !== 'all' && item.dataset.group !== group); });
       $('shots').scrollLeft = 0;
-    }));
+    }
+    filters.forEach(button => button.addEventListener('click', () => filter(button)));
+    osListeners.push(() => filter(filters[0]));
+    filter(filters[0]);
     function show(next) {
       const list = visible();
       index = (next + list.length) % list.length;
@@ -398,5 +428,5 @@
     $('launchOpen').addEventListener('click', () => openForm($('launchForm'), window.TT_CONFIG.launchForm, 'Launch email sign-up', {}));
   }
 
-  [setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpClips, setUpShots, setUpDataMap, setUpPrice, setUpLaunch].forEach(start => start());
+  [setUpOS, setUpPhone, setUpReader, setUpBanks, setUpTotals, setUpClips, setUpShots, setUpDataMap, setUpPrice, setUpLaunch].forEach(start => start());
 })();

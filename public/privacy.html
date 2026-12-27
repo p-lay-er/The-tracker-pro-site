@@ -27,7 +27,7 @@
     <div class="wrap nav-row">
       <a class="brand" href="index.html#top"><img src="assets/icons/default.png" alt="" width="32" height="32">The-tracker</a>
       <nav aria-label="Main">
-        <a href="index.html#try">Try it</a><a href="index.html#banks">Banks</a><a href="index.html#privacy">Privacy</a><a href="index.html#pricing">Free vs Pro</a><a href="index.html#faq">FAQ</a>
+        <a href="index.html#try">Try it</a><a href="index.html#banks">Banks</a><a href="index.html#privacy">Privacy</a><a href="index.html#pricing">Features</a><a href="index.html#faq">FAQ</a>
       </nav>
       <button id="themeToggle" class="icon-button needs-js" type="button" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
       <a class="button small" href="index.html#launch">Coming Soon</a>
@@ -35,13 +35,13 @@
   </header>
   <main id="main" class="wrap prose">
     <h1>Privacy Policy</h1>
-    <p class="note">Last updated 26 December 2026. Covers The-tracker (TT) for iPhone and this website.</p>
-    <p class="lead">TT keeps your financial data on your iPhone. There are no developer servers, analytics, ads or tracking, so the developer can’t see your transactions, emails or passwords.</p>
+    <p class="note">Last updated 27 December 2026. Covers The-tracker (TT) for iPhone and Android, and this website.</p>
+    <p class="lead">TT keeps your financial data on your phone. There are no developer servers, analytics, ads or tracking, so the developer can’t see your transactions, emails or passwords.</p>
 
-    <h2>What the app stores on your iPhone</h2>
+    <h2>What the app stores on your phone</h2>
     <ul>
       <li><strong>Transactions and settings</strong> you add or that TT reads from bank emails, along with cards, accounts, categories and rules.</li>
-      <li><strong>Your email login</strong>, in the iOS Keychain. It’s used only to connect to your own mailbox.</li>
+      <li><strong>Your email login</strong>, in the iOS Keychain on iPhone, or encrypted with a key held in Android Keystore on Android. It’s used only to connect to your own mailbox.</li>
       <li><strong>The text of imported bank emails</strong>, so you can check them. You can have it removed after 30 or 7 days in Settings. TT still keeps a few facts it read from the text, such as the bank name and the four-digit groups used to match transfers.</li>
       <li><strong>The sender, subject and date of skipped bank emails</strong>, for 30 days, so you can see what was left out. One-time codes are never listed.</li>
       <li><strong>Simple counts</strong>, such as emails checked and transactions added.</li>
@@ -49,9 +49,10 @@
     <p>Personal mail, one-time codes and promotions are filtered out in memory and not stored.</p>
 
     <h2>How TT uses your mailbox</h2>
-    <p>If you connect email, your iPhone talks directly to your mail provider over an encrypted IMAP connection. TT reads one folder and never moves, deletes or marks emails as read. An App Password gives access to the whole mailbox; TT limits itself to the folder you choose. You can disconnect at any time, or use TT without email.</p>
+    <p>If you connect email, your phone talks directly to your mail provider over an encrypted IMAP connection. TT reads one folder and never moves, deletes or marks emails as read. An App Password gives access to the whole mailbox; TT limits itself to the folder you choose. You can disconnect at any time, or use TT without email.</p>
 
-    <h2>Optional connections</h2>
+    <h2>Optional connections (iPhone only)</h2>
+    <p>The Android app has none of these. It connects only to your mail provider.</p>
     <ul>
       <li><strong>iCloud Sync:</strong> stores your records in your own private iCloud, under Apple’s terms. The developer has no access.</li>
       <li><strong>AI model download:</strong> fetches a model file from Hugging Face when you ask. None of your financial data is sent, but Hugging Face can see your IP address, as with any download.</li>
@@ -60,12 +61,12 @@
     </ul>
 
     <h2>Backups, exports and deletion</h2>
-    <p>Encrypted backups are locked on your iPhone with your passphrase, which TT never stores and can’t recover. Excel and CSV exports aren’t encrypted, so keep them somewhere safe.</p>
-    <p><strong>Erase All Data</strong> in Settings deletes what TT stores on the iPhone, including your email login. With iCloud Sync on, it deletes the iCloud copy too. Emails in your mailbox and App Store purchases aren’t affected.</p>
+    <p>Encrypted backups, available on iPhone, are locked on the device with your passphrase, which TT never stores and can’t recover. Excel and CSV exports aren’t encrypted, so keep them somewhere safe. On Android, TT keeps its data out of Google’s phone backup and phone-to-phone transfer.</p>
+    <p><strong>Erase All Data</strong> in Settings deletes what TT stores on the phone, including your email login. With iCloud Sync on (iPhone), it deletes the iCloud copy too. Emails in your mailbox and App Store purchases aren’t affected.</p>
 
     <h2>This website</h2>
     <ul>
-      <li>The site has no analytics, ads or cookies of its own. Your browser remembers your light or dark theme choice.</li>
+      <li>The site has no analytics, ads or cookies of its own. Your browser remembers your theme and your iOS or Android choice. To pick which app to show first, the page checks in your browser whether you’re on an Android phone; the site doesn’t record this.</li>
       <li>It’s hosted on GitHub Pages. GitHub can log visitors’ IP addresses under its own privacy statement.</li>
       <li>The price survey and launch sign-up use Google Forms. They load only when you tap their buttons, and Google’s privacy policy then applies.</li>
     </ul>

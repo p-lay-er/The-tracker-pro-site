@@ -1,6 +1,6 @@
 # The-tracker (TT) website
 
-The public website for The-tracker, an iPhone expense tracker for India that reads bank emails on the device.
+The public website for The-tracker, an expense tracker for India, for iPhone and Android, that reads bank emails on the device.
 
 **Live site:** https://p-lay-er.github.io/The-tracker-pro-site/
 
@@ -17,4 +17,6 @@ python3 -m http.server 8000 --directory public   # preview at http://localhost:8
 
 - Google Form links are in `public/js/config.js`.
 - `public/js/banks.js` is generated from the app; don't edit it.
+- The iOS / Android switch sets `data-os` on `<html>`. Mark anything that belongs to one app with `data-for="ios"` or `data-for="android"`.
+- Android screenshots are in `public/assets/screenshots/android/`, made from `docs/screenshots/android/` in the app repo.
 - Screenshots (`public/assets/screenshots/`, 780 px wide WebP) and recordings (`public/assets/clips/`, silent MP4 plus a WebP first frame) use invented data. To replace one, save the new file under the same name.

@@ -1,4 +1,4 @@
-// Runs in <head> so the saved theme applies before the first paint.
+// Runs in <head> so the saved theme and phone choice apply before the first paint.
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
@@ -6,6 +6,12 @@
     var saved = localStorage.getItem('tt-site-theme');
     if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
   } catch (e) { /* storage blocked: follow the system */ }
+
+  // iOS or Android: the visitor's own choice first, otherwise the phone they are using.
+  var os = null;
+  try { os = localStorage.getItem('tt-site-os'); } catch (e) { /* storage blocked */ }
+  if (os !== 'ios' && os !== 'android') os = /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
+  root.dataset.os = os;
 
   document.addEventListener('DOMContentLoaded', function () {
     var button = document.getElementById('themeToggle');

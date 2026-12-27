@@ -130,15 +130,18 @@
     <section id="action" class="band"><div class="wrap">
       <h2>See TT in action</h2>
       <p class="sub">Short recordings of the app, using made-up data. No sound.</p>
-      <p class="clip-note" data-for="android"><strong>Recorded on iPhone.</strong> The Android app looks different, and doesn’t have AI questions, budgets or hidden amounts.</p>
       <div class="clips">
         <video id="clip" class="clip" src="assets/clips/email.mp4" poster="assets/clips/email.webp" width="590" height="1280" controls muted playsinline preload="none" aria-label="A bank email becomes a transaction"></video>
         <ul id="clipList" class="clip-list needs-js">
-          <li><button type="button" data-clip="email" aria-pressed="true"><strong>A bank email becomes a transaction</strong><small>A sample email arrives, and TT adds it and updates your total.</small></button></li>
-          <li><button type="button" data-clip="approve" aria-pressed="false"><strong>Approve the doubtful ones</strong><small>Check the category, then approve them together.</small></button></li>
-          <li><button type="button" data-clip="ask" aria-pressed="false"><strong>Ask about your spending</strong><small>On-device AI answers; TT’s code does the maths. Wait shortened.</small></button></li>
-          <li><button type="button" data-clip="insights" aria-pressed="false"><strong>See where it went</strong><small>Categories, cards, daily spend and budgets for the month.</small></button></li>
-          <li><button type="button" data-clip="discreet" aria-pressed="false"><strong>Hide every amount</strong><small>One tap before someone looks over your shoulder.</small></button></li>
+          <li data-for="ios"><button type="button" data-clip="email" aria-pressed="true"><strong>A bank email becomes a transaction</strong><small>A sample email arrives, and TT adds it and updates your total.</small></button></li>
+          <li data-for="ios"><button type="button" data-clip="approve" aria-pressed="false"><strong>Approve the doubtful ones</strong><small>Check the category, then approve them together.</small></button></li>
+          <li data-for="ios"><button type="button" data-clip="ask" aria-pressed="false"><strong>Ask about your spending</strong><small>On-device AI answers; TT’s code does the maths. Wait shortened.</small></button></li>
+          <li data-for="ios"><button type="button" data-clip="insights" aria-pressed="false"><strong>See where it went</strong><small>Categories, cards, daily spend and budgets for the month.</small></button></li>
+          <li data-for="ios"><button type="button" data-clip="discreet" aria-pressed="false"><strong>Hide every amount</strong><small>One tap before someone looks over your shoulder.</small></button></li>
+          <li data-for="android"><button type="button" data-clip="email" aria-pressed="true"><strong>A bank email becomes a transaction</strong><small>A sample email arrives, and TT adds it and updates your total.</small></button></li>
+          <li data-for="android"><button type="button" data-clip="approve" aria-pressed="false"><strong>Approve the doubtful ones</strong><small>Check the category, then approve them together.</small></button></li>
+          <li data-for="android"><button type="button" data-clip="insights" aria-pressed="false"><strong>See where it went</strong><small>Categories, daily spend and top merchants for the month.</small></button></li>
+          <li data-for="android"><button type="button" data-clip="cards" aria-pressed="false"><strong>Cards and blocked funds</strong><small>Billing cycles, milestone progress and IPO mandates.</small></button></li>
         </ul>
       </div>
     </div></section>

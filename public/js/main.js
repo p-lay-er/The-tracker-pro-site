@@ -281,17 +281,35 @@
   /* ---------- Recordings ---------- */
   function setUpClips() {
     const video = $('clip');
-    const buttons = [...$('clipList').querySelectorAll('button')];
+    const items = [...$('clipList').children];
+    const allButtons = [...$('clipList').querySelectorAll('button')];
+    const base = () => isAndroid() ? 'assets/clips/android' : 'assets/clips';
     // A browser may refuse to start a video by itself; its own play button still works.
     const play = () => video.play().catch(() => {});
-    buttons.forEach(button => button.addEventListener('click', () => {
-      press(buttons, button);
-      video.src = `assets/clips/${button.dataset.clip}.mp4`;
-      video.poster = `assets/clips/${button.dataset.clip}.webp`;
+
+    function select(button, shouldPlay) {
+      press(allButtons, button);
+      const folder = base();
+      video.src = `${folder}/${button.dataset.clip}.mp4`;
+      video.poster = `${folder}/${button.dataset.clip}.webp`;
+      video.setAttribute('width', isAndroid() ? '576' : '590');
+      video.setAttribute('height', '1280');
       video.setAttribute('aria-label', button.querySelector('strong').textContent);
-      button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
-      play();
-    }));
+      if (shouldPlay) {
+        button.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduced.matches ? 'auto' : 'smooth' });
+        play();
+      }
+    }
+
+    function syncOS() {
+      const first = items.find(item => matchesOS(item))?.querySelector('button');
+      if (first) select(first, false);
+    }
+
+    allButtons.forEach(button => button.addEventListener('click', () => select(button, true)));
+    osListeners.push(syncOS);
+    syncOS();
+
     let started = false;
     new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) { video.pause(); return; }

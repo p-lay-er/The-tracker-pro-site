@@ -35,7 +35,7 @@
       </nav>
       <div id="osToggle" class="segmented needs-js" role="group" aria-label="Show TT for"><button type="button" data-os-choice="ios" aria-pressed="true">iOS</button><button type="button" data-os-choice="android" aria-pressed="false">Android</button></div>
       <button id="themeToggle" class="icon-button needs-js" type="button" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <a class="button small nav-cta" href="#launch">Coming Soon</a>
+      <a class="button small nav-cta" href="#launch"><span data-for="ios">Coming Soon</span><span data-for="android">Download</span></a>
     </div>
   </header>
   <main id="main">
@@ -43,8 +43,10 @@
       <div class="hero-copy">
         <h1>Your financial data in your hands, at your fingertips.</h1>
         <p class="lead">TT reads your bank’s emails on your <span data-for="ios">iPhone</span><span data-for="android">Android phone</span> and turns them into a clear picture of your spending. UPI, cards, refunds and IPO blocks, without typing them in.</p>
-        <p class="actions"><a class="button" href="#launch">Tell me when it launches</a><a class="button quiet" href="#try">See how it reads an email</a></p>
-        <p class="note">Free to use. Needs <span data-for="ios">iOS 26</span><span data-for="android">Android 12</span> or later.</p>
+        <p class="actions"><a class="button" href="#launch" data-for="ios">Tell me when it launches</a><a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk" data-for="android">Download for Android</a><a class="button quiet" href="#try">See how it reads an email</a></p>
+        <p class="note" data-for="ios">Free to use. Needs iOS 26 or later.</p>
+        <p class="note" data-for="android">Free to use. Version 1.0.0, about 53 MB. Needs Android 12 or later. <a href="#launch">How to install</a></p>
+        <p class="note" data-for="ios">Use Android? TT for Android is available now. <a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">Get it from GitHub</a></p>
       </div>
       <div class="phone-column">
         <div class="phone" id="phone" aria-label="Sample TT screens" role="group">
@@ -231,12 +233,25 @@
     </section>
 
     <section id="launch" class="band"><div class="wrap launch">
-      <h2 data-for="ios">Coming soon to the App Store</h2><h2 data-for="android">Coming soon to Android</h2>
-      <p class="sub">Leave your email and you’ll hear when TT launches. It’s used only for that.</p>
-      <p class="needs-js"><button id="launchOpen" class="button" type="button">Tell me when it launches</button></p>
-      <p class="note needs-js">Loads Google Forms on this page.</p>
-      <div id="launchForm" class="form-slot" hidden></div>
-      <noscript><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGO5t-GyggaPuWAiY6LIDQ4UBlxZPgnMc1iMZIODhAuBNvA/viewform" target="_blank" rel="noopener noreferrer">Sign up on Google Forms</a></p></noscript>
+      <h2 data-for="ios">Coming soon to the App Store</h2><h2 data-for="android">Download TT for Android</h2>
+      <div data-for="ios">
+        <p class="sub">Leave your email and you’ll hear when TT launches. It’s used only for that.</p>
+        <p class="needs-js"><button id="launchOpen" class="button" type="button">Tell me when it launches</button></p>
+        <p class="note needs-js">Loads Google Forms on this page.</p>
+        <div id="launchForm" class="form-slot" hidden></div>
+        <noscript><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGO5t-GyggaPuWAiY6LIDQ4UBlxZPgnMc1iMZIODhAuBNvA/viewform" target="_blank" rel="noopener noreferrer">Sign up on Google Forms</a></p></noscript>
+      </div>
+      <div data-for="android">
+        <p class="sub">Version 1.0.0 is free, about 53 MB, for Android 12 or later. It isn’t on Google Play, so you install the file yourself.</p>
+        <p><a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download TT.apk</a></p>
+        <ol class="steps">
+          <li>On your Android phone, download TT.apk.</li>
+          <li>Open the file. If Android asks, allow your browser or file manager to install unknown apps.</li>
+          <li>Tap <strong>Install</strong>, then open TT.</li>
+        </ol>
+        <p class="note">TT doesn’t update itself. To update, install the newer APK over the old one. Don’t uninstall first, because that erases your data.</p>
+        <p class="note"><a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">Release notes and checksum on GitHub</a></p>
+      </div>
     </div></section>
 
     <section id="faq" class="wrap faq">
@@ -245,7 +260,9 @@
       <details><summary>Does it work without Gmail?</summary><p>Yes, with any mailbox that supports IMAP. The difference is trust: TT adds bank emails by itself only when Gmail confirms the sender. With a custom IMAP server, every bank email waits for your approval. You can also skip email and add spending by hand.</p></details>
       <details><summary>Can it read my SMS messages?</summary><p>No. TT works from bank emails and manual entry only.</p></details>
       <details><summary>Will my data sync between devices?</summary><p data-for="ios">Only if you turn on iCloud Sync. It uses your own private iCloud, so the developer can’t see it.</p><p data-for="android">Not on Android. Your records stay on that one phone, and you can export them to Excel or CSV.</p></details>
-      <details><summary>When does it launch?</summary><p>There’s no date yet. TT will need an iPhone with iOS 26 or later, or a phone with Android 12 or later.</p></details>
+      <details data-for="ios"><summary>When does it launch?</summary><p>There’s no date yet. TT will need an iPhone with iOS 26 or later, or a phone with Android 12 or later.</p></details>
+      <details data-for="android"><summary>How do I get it?</summary><p><a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download TT.apk</a> and open it on a phone with Android 12 or later. It’s free and isn’t on Google Play, so Android may ask you to allow your browser or file manager to install it. See the <a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">release notes</a>.</p></details>
+      <details data-for="android"><summary>How do I update it?</summary><p>TT doesn’t update itself. Download the newer APK and install it over the old one. Don’t uninstall first: that erases your data, and the Android app has no backup or restore. You can export your records to Excel or CSV.</p></details>
       <p>Something else? <a href="https://www.linkedin.com/in/lay-p/" target="_blank" rel="noopener noreferrer">Message Lay on LinkedIn</a> or <a href="https://github.com/p-lay-er/The-tracker-pro-site/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
     </section>
   </main>

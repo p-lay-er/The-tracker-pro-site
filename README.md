@@ -6,6 +6,10 @@ The public website for The-tracker, an expense tracker for India, for iPhone and
 
 Feedback is welcome in [Issues](https://github.com/p-lay-er/The-tracker-pro-site/issues) or on [LinkedIn](https://www.linkedin.com/in/lay-p/). Please don't post real bank emails or account details in an issue; they are public.
 
+## Android downloads
+
+APKs are published as [releases](https://github.com/p-lay-er/The-tracker-pro-site/releases/latest) on this repo, not committed to it. Name the release asset `TT.apk` exactly, so that the site's [download link](https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk) keeps working. When the version or size changes, update the text in `public/index.html`.
+
 ## Working on the site
 
 Plain HTML, CSS and JavaScript with no build step. Only `public/` is deployed.

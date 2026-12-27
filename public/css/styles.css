@@ -214,6 +214,8 @@ mark.lit { background-size: 100% 100%; }
 .launch .sub { margin-inline: auto; margin-bottom: 1.4rem; }
 .launch .form-slot { max-width: 42rem; margin: 1.5rem auto 0; }
 .launch iframe { height: 34rem; }
+.steps { display: grid; gap: .5rem; max-width: 32rem; margin: 1.5rem auto; padding-left: 1.3rem; text-align: left; }
+.launch .note + .note { margin-top: .6rem; }
 
 .faq { max-width: 46rem; }
 .faq h2 { margin-bottom: 1.2rem; }

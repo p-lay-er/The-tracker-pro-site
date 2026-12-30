@@ -30,35 +30,65 @@
   <header class="nav">
     <div class="wrap nav-row">
       <a class="brand" href="#top"><img src="assets/icons/default.png" alt="" width="32" height="32">The-tracker</a>
-      <nav aria-label="Main">
-        <a href="#try">Try it</a><a href="#banks">Banks</a><a href="#privacy">Privacy</a><a href="#pricing"><span data-for="ios">Free vs Pro</span><span data-for="android">What’s free</span></a><a href="#faq">FAQ</a>
-      </nav>
-      <div id="osToggle" class="segmented needs-js" role="group" aria-label="Show TT for"><button type="button" data-os-choice="ios" aria-pressed="true">iOS</button><button type="button" data-os-choice="android" aria-pressed="false">Android</button></div>
-      <button id="themeToggle" class="icon-button needs-js" type="button" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-      <a class="button small nav-cta" href="#launch"><span data-for="ios">Coming Soon</span><span data-for="android">Download</span></a>
+      <button id="menuButton" class="menu-button needs-js" type="button" aria-expanded="false" aria-controls="navMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></button>
+      <div class="nav-menu" id="navMenu">
+        <nav aria-label="Main">
+          <a href="#try">How it works</a><a href="#banks">Banks</a><a href="#action">Screens</a><a href="#privacy">Privacy</a><a href="#pricing"><span data-for="ios">Pricing</span><span data-for="android">What’s free</span></a><a href="#faq">FAQ</a>
+        </nav>
+        <div id="osToggle" class="segmented needs-js" role="group" aria-label="Show TT for"><button type="button" data-os-choice="ios" aria-pressed="true">iOS</button><button type="button" data-os-choice="android" aria-pressed="false">Android</button></div>
+        <button id="themeToggle" class="icon-button needs-js" type="button" aria-label="Change theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18z" fill="currentColor"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      </div>
+      <a class="button small nav-cta" href="#launch">Get TT</a>
     </div>
   </header>
   <main id="main">
-    <section id="top" class="wrap hero">
-      <div class="hero-copy">
-        <h1>Your financial data in your hands, at your fingertips.</h1>
-        <p class="lead">TT reads your bank’s emails on your <span data-for="ios">iPhone</span><span data-for="android">Android phone</span> and turns them into a clear picture of your spending. UPI, cards, refunds and IPO blocks, without typing them in.</p>
-        <p class="actions"><a class="button" href="#launch" data-for="ios">Tell me when it launches</a><a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk" data-for="android">Download for Android</a><a class="button quiet" href="#try">See how it reads an email</a></p>
-        <p class="note" data-for="ios">Free to use. Needs iOS 26 or later.</p>
-        <p class="note" data-for="android">Free to use. Version 1.1.0, about 53 MB. Needs Android 12 or later. <a href="#launch">How to install</a></p>
-        <p class="note" data-for="ios">Use Android? TT for Android is available now. <a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">Get it from GitHub</a></p>
-      </div>
-      <div class="phone-column">
-        <div class="phone" id="phone" aria-label="Sample TT screens" role="group">
-          <div class="phone-bar"><span>9:41</span><button id="hideAmounts" class="chip needs-js" data-for="ios" type="button" aria-pressed="false">Hide amounts</button></div>
-          <div id="phonePanel" class="phone-panel" role="tabpanel" tabindex="0">
-            <h2 class="phone-title">Overview</h2>
-            <div class="pcard hero-total"><span>December spend</span><strong>₹6,809</strong></div>
-            <div class="pcard"><h3>Needs you</h3><p>Zomato, ₹620. Sender not verified.</p><p>IPO application, ₹14,820 blocked.</p></div>
+    <section id="top" class="deep hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>Expense tracking from your bank emails, on your phone.</h1>
+          <p class="lead">TT reads your bank’s alert emails on your phone and turns them into a clear picture of your spending. UPI, cards, refunds and IPO blocks, without typing them in.</p>
+          <div class="get" data-both>
+            <div>
+              <h2>Android</h2>
+              <a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download for Android</a>
+              <p class="note">Free. Version 1.1.0, about 53 MB, Android 12 or later.</p>
+              <a class="tap" href="#launch">How to install</a>
+            </div>
+            <div>
+              <h2>iPhone</h2>
+              <a class="button" href="#launch">Tell me when it launches</a>
+              <p class="note">Coming to the App Store. Free to use, iOS 26 or later.</p>
+            </div>
           </div>
-          <div id="phoneTabs" class="phone-tabs needs-js" role="tablist" aria-label="Sample screens"></div>
+          <div class="get-one" data-phone-for="android">
+            <a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download for Android</a>
+            <p class="note">Free. Version 1.1.0, about 53 MB, Android 12 or later.</p>
+            <a class="tap" href="#launch">How to install</a>
+          </div>
+          <div class="get-one" data-phone-for="ios">
+            <a class="button" href="#launch">Tell me when it launches</a>
+            <p class="note">Coming to the App Store. Free to use, iOS 26 or later.</p>
+            <p class="note">Use Android? <a class="tap" href="#launch" data-set-os="android">TT for Android is available now.</a></p>
+          </div>
+          <p class="hero-more"><a class="tap" href="#try">See how it reads an email</a></p>
         </div>
-        <p class="note center">Sample data. Tap around, it works.</p>
+        <div class="phone-column">
+          <span class="dial" aria-hidden="true"><img src="assets/safe-dial.webp" alt="" width="776" height="776"></span>
+          <div class="phone" id="phone" aria-label="Sample TT screens" role="group">
+            <div class="phone-bar"><span>9:41</span><button id="hideAmounts" class="chip needs-js" data-for="ios" type="button" aria-pressed="false">Hide amounts</button></div>
+            <div id="phonePanel" class="phone-panel" role="tabpanel" tabindex="0">
+              <h2 class="phone-title">Overview</h2>
+              <div class="pcard hero-total"><span>December spend</span><strong>₹6,809</strong></div>
+              <div class="pcard needs"><h3>Needs you</h3>
+                <p>Zomato, ₹620. Sender not verified.</p>
+                <details class="mail-peek"><summary>Read the mail</summary><p><strong>alerts@zomato-pay.example</strong><br>This address is not a known bank</p><p class="mail-text">Rs. 620.00 spent at ZOMATO on your card XX0000.</p></details>
+                <p>IPO application, ₹14,820 blocked.</p>
+              </div>
+            </div>
+            <div id="phoneTabs" class="phone-tabs needs-js" role="tablist" aria-label="Sample screens"></div>
+          </div>
+          <p class="note caption">Sample data. Tap around, it works.</p>
+        </div>
       </div>
     </section>
 
@@ -83,23 +113,24 @@
           <dl><div><dt>Amount</dt><dd>₹480</dd></div><div><dt>Merchant</dt><dd>Swiggy</dd></div><div><dt>Category</dt><dd>Food &amp; Dining</dd></div></dl>
         </div>
       </div>
-      <p class="note">Illustration using sample emails. TT adds emails by itself only when Gmail confirms the sender. With a custom IMAP server, every bank email waits for your approval.</p>
+      <p class="note">Illustration using sample emails. TT adds emails by itself only when Gmail confirms the sender. With a custom IMAP server (IMAP is the standard way apps read a mailbox), every bank email waits for your approval.</p>
+      <div class="trust">
+        <div>
+          <h2>What you’re giving TT</h2>
+          <dl>
+            <div><dt>An App Password, not your password</dt><dd>Google makes a 16-letter password just for TT. You turn on 2-Step Verification first.</dd></div>
+            <div><dt>One folder, read only</dt><dd>An App Password opens the whole mailbox, but TT reads only the folder you choose. It never moves, deletes or marks emails as read.</dd></div>
+            <div><dt>Yours to take back</dt><dd>Delete the App Password in your Google Account and TT can’t read new email. Or skip email and add spending by hand.</dd></div>
+          </dl>
+        </div>
+        <figure class="maker">
+          <blockquote><p>“I built TT for myself because I got tired of logging every UPI coffee, or trusting cloud apps with my bank alerts.”</p></blockquote>
+          <figcaption><a class="tap" href="https://www.linkedin.com/in/lay-p/" target="_blank" rel="noopener noreferrer">Lay, who makes TT</a></figcaption>
+        </figure>
+      </div>
     </div></section>
 
-    <section id="banks" class="wrap split">
-      <div>
-        <h2>Is my bank supported?</h2>
-        <p class="sub">TT has exact templates for eight major issuers and recognises emails from many more.</p>
-        <p class="note">For other banks TT uses general rules, so more emails may wait for your approval.</p>
-      </div>
-      <div>
-        <label class="field needs-js" for="bankSearch"><span>Search your bank</span><input id="bankSearch" type="search" autocomplete="off" spellcheck="false" placeholder="SBI, Federal, Paytm…"></label>
-        <p id="bankCount" class="note" role="status">Banks with exact templates</p>
-        <ul id="bankList" class="bank-list"><li>American Express</li><li>Axis Bank</li><li>HDFC Bank</li><li>ICICI Bank</li><li>IDFC FIRST Bank</li><li>Kotak Mahindra Bank</li><li>SBI Card</li><li>State Bank of India</li></ul>
-      </div>
-    </section>
-
-    <section id="totals" class="band"><div class="wrap split">
+    <section id="totals"><div class="wrap split">
       <div>
         <h2>Why other totals are wrong</h2>
         <p class="sub">You spent ₹18,400 this month. Then ordinary banking happens.</p>
@@ -116,16 +147,30 @@
       </div>
     </div></section>
 
-    <section class="wrap">
+    <section id="banks" class="band"><div class="wrap split">
+      <div>
+        <h2>Is my bank supported?</h2>
+        <p class="sub">TT knows the exact email format of eight major issuers and recognises emails from many more.</p>
+        <p class="note">For other banks TT uses general rules, so more emails may wait for your approval.</p>
+      </div>
+      <div>
+        <label class="field needs-js" for="bankSearch"><span>Search your bank</span><input id="bankSearch" type="search" autocomplete="off" spellcheck="false" placeholder="SBI, Federal, Paytm…"></label>
+        <p id="bankCount" class="note" role="status">Banks with an exact format</p>
+        <button id="bankClear" class="button quiet" type="button" hidden>Clear search</button>
+        <ul id="bankList" class="bank-list defaults"><li>American Express</li><li>Axis Bank</li><li>HDFC Bank</li><li>ICICI Bank</li><li>IDFC FIRST Bank</li><li>Kotak Mahindra Bank</li><li>SBI Card</li><li>State Bank of India</li></ul>
+      </div>
+    </div></section>
+
+    <section id="features" class="wrap">
       <h2>Made for how India pays</h2>
       <ul class="features">
-        <li><h3>Cards and real billing cycles</h3><p>Follow each card by its statement cycle, such as 15th to 14th, and see how close you are to a fee waiver.</p></li>
-        <li><h3>Blocked money stays separate</h3><p>IPO and UPI mandate holds aren’t spending until the money actually leaves your account.</p></li>
-        <li><h3>You approve the doubtful ones</h3><p>Unclear alerts and unknown senders wait in Needs Approval and change nothing until you say so.</p></li>
-        <li><h3>Transfers and refunds sorted</h3><p>Moves between your own accounts and card bill payments are paired. Refunds come off your spending.</p></li>
-        <li><h3>Your records, exportable</h3><p>Take everything out as Excel or CSV whenever you want. Exports are free.</p></li>
-        <li data-for="android"><h3>Locked to you</h3><p>Turn on App Lock to open TT with your fingerprint, face or screen lock.</p></li>
-        <li data-for="ios"><h3>Answers on the device</h3><p>Ask about your spending with on-device AI. Totals are always calculated by code, never by the AI.</p></li>
+        <li><details open><summary><h3>Cards and real billing cycles</h3></summary><p>Follow each card by its statement cycle, such as 15th to 14th, and see how close you are to a fee waiver.</p></details></li>
+        <li><details open><summary><h3>Blocked money stays separate</h3></summary><p>Money held for a share application (an IPO) or a UPI mandate isn’t spending until it actually leaves your account.</p></details></li>
+        <li data-for="ios"><details open><summary><h3>Money lent and borrowed</h3></summary><p>Keep one running balance for each person. Lent, borrowed and repaid money isn’t counted as spending or income.</p></details></li>
+        <li data-for="ios"><details open><summary><h3>Investments and loans</h3></summary><p>Payments to Zerodha, Groww, Upstox and other known platforms are recorded as investments, not spending. Add a loan to see what you still owe, its EMIs and its end date (TT Pro).</p></details></li>
+        <li><details open><summary><h3>Your records, exportable</h3></summary><p>Take everything out as Excel or CSV whenever you want. Exports are free.</p></details></li>
+        <li data-for="android"><details open><summary><h3>Locked to you</h3></summary><p>Turn on App Lock to open TT with your fingerprint, face or screen lock.</p></details></li>
+        <li data-for="ios"><details open><summary><h3>Answers on the device</h3></summary><p>Ask about your spending with on-device AI. Totals are always calculated by code, never by the AI.</p></details></li>
       </ul>
     </section>
 
@@ -133,7 +178,10 @@
       <h2>See TT in action</h2>
       <p class="sub">Short recordings of the app, using made-up data. No sound.</p>
       <div class="clips">
-        <video id="clip" class="clip" src="assets/clips/email.mp4" poster="assets/clips/email.webp" width="590" height="1280" controls muted playsinline preload="none" aria-label="A bank email becomes a transaction"></video>
+        <div class="clip-stage">
+          <video id="clip" class="clip" src="assets/clips/email.mp4" poster="assets/clips/email.webp" width="590" height="1280" controls muted playsinline preload="none" aria-label="A bank email becomes a transaction"></video>
+          <div class="clip-controls needs-js"><button id="clipPlay" class="chip" type="button">Play</button><progress id="clipProgress" max="1" value="0" aria-hidden="true"></progress></div>
+        </div>
         <ul id="clipList" class="clip-list needs-js">
           <li data-for="ios"><button type="button" data-clip="email" aria-pressed="true"><strong>A bank email becomes a transaction</strong><small>A sample email arrives, and TT adds it and updates your total.</small></button></li>
           <li data-for="ios"><button type="button" data-clip="approve" aria-pressed="false"><strong>Approve the doubtful ones</strong><small>Check the category, then approve them together.</small></button></li>
@@ -146,77 +194,87 @@
           <li data-for="android"><button type="button" data-clip="cards" aria-pressed="false"><strong>Cards and blocked funds</strong><small>Billing cycles, milestone progress and IPO mandates.</small></button></li>
         </ul>
       </div>
+      <div id="screens" class="gallery">
+        <p class="sub">Real screens from the current build, with made-up data. Tap one to enlarge it.</p>
+        <ul id="shots" class="shots" aria-label="Screenshots">
+          <li data-for="ios"><a class="shot" href="assets/screenshots/transactions.webp"><img src="assets/screenshots/transactions.webp" alt="Activity screen in TT" width="780" height="1691" loading="lazy"></a><span>Activity</span></li>
+          <li data-for="ios"><a class="shot" href="assets/screenshots/cards.webp"><img src="assets/screenshots/cards.webp" alt="Cards and accounts screen in TT" width="780" height="1691" loading="lazy"></a><span>Cards and accounts</span></li>
+          <li data-for="ios"><a class="shot" href="assets/screenshots/bills.webp"><img src="assets/screenshots/bills.webp" alt="Upcoming bills screen in TT" width="780" height="1691" loading="lazy"></a><span>Upcoming bills</span></li>
+          <li data-for="ios"><a class="shot" href="assets/screenshots/trends.webp"><img src="assets/screenshots/trends.webp" alt="Trends screen in TT" width="780" height="1691" loading="lazy"></a><span>Trends</span></li>
+          <li data-for="ios"><a class="shot" href="assets/screenshots/trip.webp"><img src="assets/screenshots/trip.webp" alt="Trips in another currency screen in TT" width="780" height="1691" loading="lazy"></a><span>Trips in another currency</span></li>
+          <li data-for="ios"><a class="shot" href="assets/screenshots/widgets.webp"><img src="assets/screenshots/widgets.webp" alt="Home Screen widgets for TT" width="780" height="1693" loading="lazy"></a><span>Home Screen widgets</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/activity.webp"><img src="assets/screenshots/android/activity.webp" alt="Activity screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Activity</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/card-detail.webp"><img src="assets/screenshots/android/card-detail.webp" alt="Card cycle and milestone screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Card cycle and milestone</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/bank-choices.webp"><img src="assets/screenshots/android/bank-choices.webp" alt="Choose how each bank is handled screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Choose how each bank is handled</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/skipped-emails.webp"><img src="assets/screenshots/android/skipped-emails.webp" alt="Skipped emails screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Skipped emails</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/rules.webp"><img src="assets/screenshots/android/rules.webp" alt="Your own rules screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Your own rules</span></li>
+          <li data-for="android"><a class="shot" href="assets/screenshots/android/export.webp"><img src="assets/screenshots/android/export.webp" alt="Excel and CSV export screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Excel and CSV export</span></li>
+        </ul>
+      </div>
     </div></section>
 
-    <section id="screens" class="wrap">
-      <h2>A closer look</h2>
-      <p class="sub">Real screens from the current build, with made-up data. Tap one to enlarge it.</p>
-      <div id="shotFilters" class="chips needs-js" role="group" aria-label="Filter screenshots">
-        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button><button type="button" class="chip" data-filter="core" aria-pressed="false">Everyday</button><button type="button" class="chip" data-filter="analytics" data-for="ios" aria-pressed="false">Analytics</button><button type="button" class="chip" data-filter="more" data-for="ios" aria-pressed="false">Trips, claims and setup</button><button type="button" class="chip" data-filter="widgets" data-for="ios" aria-pressed="false">Widgets</button><button type="button" class="chip" data-filter="setup" data-for="android" aria-pressed="false">Banks, rules and export</button>
-      </div>
-      <ul id="shots" class="shots" tabindex="0" aria-label="Screenshots">
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/overview.webp"><img src="assets/screenshots/overview.webp" alt="Overview screen in TT" width="780" height="1691" loading="lazy"></a><span>Overview</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/transactions.webp"><img src="assets/screenshots/transactions.webp" alt="Transactions screen in TT" width="780" height="1691" loading="lazy"></a><span>Transactions</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/approvals.webp"><img src="assets/screenshots/approvals.webp" alt="Needs approval screen in TT" width="780" height="1691" loading="lazy"></a><span>Needs approval</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/transaction-detail.webp"><img src="assets/screenshots/transaction-detail.webp" alt="Transaction screen in TT" width="780" height="1691" loading="lazy"></a><span>Transaction</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/cards.webp"><img src="assets/screenshots/cards.webp" alt="Cards and accounts screen in TT" width="780" height="1691" loading="lazy"></a><span>Cards and accounts</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/bills.webp"><img src="assets/screenshots/bills.webp" alt="Upcoming bills screen in TT" width="780" height="1691" loading="lazy"></a><span>Upcoming bills</span></li>
-        <li data-group="core" data-for="ios"><a class="shot" href="assets/screenshots/overview-dark.webp"><img src="assets/screenshots/overview-dark.webp" alt="Dark mode screen in TT" width="780" height="1691" loading="lazy"></a><span>Dark mode</span></li>
-        <li data-group="analytics" data-for="ios"><a class="shot" href="assets/screenshots/insights.webp"><img src="assets/screenshots/insights.webp" alt="Insights screen in TT" width="780" height="1691" loading="lazy"></a><span>Insights</span></li>
-        <li data-group="analytics" data-for="ios"><a class="shot" href="assets/screenshots/budgets.webp"><img src="assets/screenshots/budgets.webp" alt="Daily spend and budgets screen in TT" width="780" height="1691" loading="lazy"></a><span>Daily spend and budgets</span></li>
-        <li data-group="analytics" data-for="ios"><a class="shot" href="assets/screenshots/ask-ai.webp"><img src="assets/screenshots/ask-ai.webp" alt="AI briefing and questions screen in TT" width="780" height="1691" loading="lazy"></a><span>AI briefing and questions</span></li>
-        <li data-group="analytics" data-for="ios"><a class="shot" href="assets/screenshots/trends.webp"><img src="assets/screenshots/trends.webp" alt="Trends screen in TT" width="780" height="1691" loading="lazy"></a><span>Trends</span></li>
-        <li data-group="more" data-for="ios"><a class="shot" href="assets/screenshots/trip.webp"><img src="assets/screenshots/trip.webp" alt="Trips in another currency screen in TT" width="780" height="1691" loading="lazy"></a><span>Trips in another currency</span></li>
-        <li data-group="more" data-for="ios"><a class="shot" href="assets/screenshots/claims.webp"><img src="assets/screenshots/claims.webp" alt="Business claims screen in TT" width="780" height="1691" loading="lazy"></a><span>Business claims</span></li>
-        <li data-group="more" data-for="ios"><a class="shot" href="assets/screenshots/categories.webp"><img src="assets/screenshots/categories.webp" alt="Categories and budgets screen in TT" width="780" height="1691" loading="lazy"></a><span>Categories and budgets</span></li>
-        <li data-group="more" data-for="ios"><a class="shot" href="assets/screenshots/rules.webp"><img src="assets/screenshots/rules.webp" alt="Your own rules screen in TT" width="780" height="1691" loading="lazy"></a><span>Your own rules</span></li>
-        <li data-group="more" data-for="ios"><a class="shot" href="assets/screenshots/settings.webp"><img src="assets/screenshots/settings.webp" alt="Settings screen in TT" width="780" height="1691" loading="lazy"></a><span>Settings</span></li>
-        <li data-group="widgets" data-for="ios"><a class="shot" href="assets/screenshots/widgets.webp"><img src="assets/screenshots/widgets.webp" alt="Home Screen widgets screen in TT" width="780" height="1693" loading="lazy"></a><span>Home Screen widgets</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/overview.webp"><img src="assets/screenshots/android/overview.webp" alt="Overview screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Overview</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/activity.webp"><img src="assets/screenshots/android/activity.webp" alt="Activity screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Activity</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/approvals.webp"><img src="assets/screenshots/android/approvals.webp" alt="Needs approval screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Needs approval</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/transaction-detail.webp"><img src="assets/screenshots/android/transaction-detail.webp" alt="Transaction screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Transaction</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/cards.webp"><img src="assets/screenshots/android/cards.webp" alt="Cards and accounts screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Cards and accounts</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/card-detail.webp"><img src="assets/screenshots/android/card-detail.webp" alt="Card cycle and milestone screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Card cycle and milestone</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/blocked-funds.webp"><img src="assets/screenshots/android/blocked-funds.webp" alt="Blocked funds screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Blocked funds</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/overview-dark.webp"><img src="assets/screenshots/android/overview-dark.webp" alt="Dark mode screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Dark mode</span></li>
-        <li data-group="core" data-for="android"><a class="shot" href="assets/screenshots/android/insights.webp"><img src="assets/screenshots/android/insights.webp" alt="Insights screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Insights</span></li>
-        <li data-group="setup" data-for="android"><a class="shot" href="assets/screenshots/android/bank-choices.webp"><img src="assets/screenshots/android/bank-choices.webp" alt="Choose how each bank is handled screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Choose how each bank is handled</span></li>
-        <li data-group="setup" data-for="android"><a class="shot" href="assets/screenshots/android/skipped-emails.webp"><img src="assets/screenshots/android/skipped-emails.webp" alt="Skipped emails screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Skipped emails</span></li>
-        <li data-group="setup" data-for="android"><a class="shot" href="assets/screenshots/android/rules.webp"><img src="assets/screenshots/android/rules.webp" alt="Your own rules screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Your own rules</span></li>
-        <li data-group="setup" data-for="android"><a class="shot" href="assets/screenshots/android/categories.webp"><img src="assets/screenshots/android/categories.webp" alt="Categories screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Categories</span></li>
-        <li data-group="setup" data-for="android"><a class="shot" href="assets/screenshots/android/export.webp"><img src="assets/screenshots/android/export.webp" alt="Excel and CSV export screen in TT for Android" width="780" height="1734" loading="lazy"></a><span>Excel and CSV export</span></li>
-      </ul>
-    </section>
-
-    <section id="privacy" class="band"><div class="wrap">
+    <section id="privacy"><div class="wrap">
       <h2>Where your data goes</h2>
       <p class="sub" data-for="ios">Every connection TT can make. The optional ones start off, so switch them on to see what moves.</p><p class="sub" data-for="android">The Android app makes one connection: to your own mailbox, if you choose to connect it.</p>
       <div class="datamap">
         <div class="hub"><img src="assets/icons/default.png" alt="" width="60" height="60"><strong>Your <span data-for="ios">iPhone</span><span data-for="android">Android phone</span></strong><span>Reading, sorting, totals and exports all happen here.</span></div>
         <ul class="links">
           <li class="link on"><span class="wire" aria-hidden="true"></span><div><strong>Your mailbox</strong><span>TT reads one folder over an encrypted connection.</span></div><em>Always, if you connect email</em></li>
-          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Your private iCloud</strong><span data-off="Off. Nothing is sent." data-on="Your records sync between your own devices.">Optional. Your records sync between your own devices.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="iCloud Sync"></li>
-          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Hugging Face</strong><span data-off="Off. Nothing is downloaded." data-on="Sends an AI model file to your iPhone. None of your data goes back.">Optional. Sends an AI model file; none of your data goes back.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="AI model download"></li>
-          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Sign-in provider</strong><span data-off="Off. You don’t need an account." data-on="Confirms who you are. TT keeps your name and email on the iPhone.">Optional. Confirms who you are; you don’t need an account.</span></div><input class="switch needs-js" type="checkbox" role="switch" aria-label="Sign-in"></li>
+          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Your private iCloud</strong><span data-off="Off. Nothing is sent." data-on="Your records sync between your own devices.">Optional. Your records sync between your own devices.</span></div><label class="switch-hit needs-js"><input class="switch" type="checkbox" role="switch" aria-label="iCloud Sync"></label></li>
+          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Hugging Face</strong><span data-off="Off. Nothing is downloaded." data-on="Sends an AI model file to your iPhone. None of your data goes back.">Optional. Sends an AI model file; none of your data goes back.</span></div><label class="switch-hit needs-js"><input class="switch" type="checkbox" role="switch" aria-label="AI model download"></label></li>
+          <li class="link" data-link data-for="ios"><span class="wire" aria-hidden="true"></span><div><strong>Sign-in provider</strong><span data-off="Off. You don’t need an account." data-on="Confirms who you are. TT keeps your name and email on the iPhone.">Optional. Confirms who you are; you don’t need an account.</span></div><label class="switch-hit needs-js"><input class="switch" type="checkbox" role="switch" aria-label="Sign-in"></label></li>
           <li class="link never" data-for="android"><span class="wire" aria-hidden="true"></span><div><strong>Android backup</strong><span>TT keeps its data out of Google’s phone backup and phone-to-phone transfer.</span></div><em>Never</em></li>
           <li class="link never"><span class="wire" aria-hidden="true"></span><div><strong>A developer server</strong><span>There isn’t one.</span></div><em>Never</em></li>
         </ul>
       </div>
-      <p><a href="privacy.html">Read the Privacy Policy</a></p>
+      <p><a class="tap" href="privacy.html">Read the Privacy Policy</a></p>
     </div></section>
 
-    <section id="pricing" class="wrap">
+    <section id="pricing" class="band"><div class="wrap">
       <h2 data-for="ios">Free vs Pro</h2><h2 data-for="android">What’s free on Android</h2>
       <p class="sub" data-for="ios">The free app is complete. Pro adds planning, sync and deeper analysis.</p><p class="sub" data-for="android">Everything in the Android app is free.</p>
       <div class="plans">
         <div class="plan wide" data-for="android"><h3>Free</h3><ul><li>Automatic bank email import</li><li>Manual entry, blocked funds and approvals</li><li>Transfer pairing and refund matching</li><li>Cards, billing cycles and milestones</li><li>Your own rules, merchant names and categories</li><li>Excel and CSV export</li><li>Two Home Screen widgets</li><li>App Lock and Erase All Data</li></ul></div>
-        <div class="plan" data-for="ios"><h3>Free</h3><ul><li>Automatic bank email import</li><li>Manual entry, blocked funds and approvals</li><li>Transfer pairing and refund matching</li><li>Cards, billing cycles and milestones</li><li>Excel and CSV export</li><li>Basic widgets and Siri questions</li><li>App Lock and Erase All Data</li></ul></div>
-        <div class="plan is-pro" data-for="ios"><h3>TT Pro</h3><ul><li>Monthly and category budgets</li><li>Discreet Mode to hide every amount</li><li>Private iCloud Sync</li><li>Live balances, card dues and limits</li><li>Upcoming bills and subscriptions</li><li>Deep Analytics, AI briefings and questions</li><li>Trips, foreign currency and business claims</li><li>Encrypted backups, Pro widgets and app icons</li></ul></div>
+        <div class="plan" data-for="ios"><h3>Free</h3><ul><li>Automatic bank email import</li><li>Manual entry, blocked funds and approvals</li><li>Transfer pairing and refund matching</li><li>Cards, billing cycles and milestones</li><li>Money lent and borrowed</li><li>Investments, kept out of spending</li><li>Excel and CSV export</li><li>Basic widgets and Siri questions</li><li>App Lock and Erase All Data</li></ul></div>
+        <div class="plan is-pro" data-for="ios"><h3>TT Pro</h3><ul><li>Monthly and category budgets</li><li>Discreet Mode to hide every amount</li><li>Private iCloud Sync</li><li>Live balances, card dues and limits</li><li>Upcoming bills and subscriptions</li><li>Loans and EMIs, with estimated schedule and interest</li><li>Deep Analytics, AI briefings and questions</li><li>Trips, foreign currency and business claims</li><li>Encrypted backups, Pro widgets and app icons</li></ul></div>
       </div>
 
-      <div id="price" class="price" data-for="ios">
-        <div><h3>What would you pay for TT Pro?</h3><p>The price isn’t set yet. Your answer helps decide it.</p></div>
+      <p class="price-link" data-for="ios"><a class="tap" href="#price">Tell us what you’d pay for TT Pro</a></p>
+    </div></section>
+
+    <section id="launch" class="deep launch">
+      <span class="dial-quiet" aria-hidden="true" data-both><img src="assets/safe-dial.webp" alt="" width="776" height="776" loading="lazy"></span>
+      <div class="wrap">
+        <h2><span data-both>Get TT</span><span data-phone-for="android">Download TT for Android</span><span data-phone-for="ios">Coming soon to the App Store</span></h2>
+        <div class="launch-grid">
+          <div data-side="android">
+            <h3 data-both>Download TT for Android</h3>
+            <p class="sub">Version 1.1.0 is free, about 53 MB, for Android 12 or later. It isn’t on Google Play, so you install the file yourself.</p>
+            <p><a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download TT.apk</a></p>
+            <figure class="qr" data-both><img src="assets/qr-android.svg" alt="QR code that opens this download section" width="148" height="148"><figcaption>Scan with your Android phone</figcaption></figure>
+            <ol class="steps">
+              <li>On your Android phone, download TT.apk.</li>
+              <li>Open the file. If Android asks, allow your browser or file manager to install unknown apps.</li>
+              <li>Tap <strong>Install</strong>, then open TT.</li>
+            </ol>
+            <p class="note">TT doesn’t update itself. To update, install the newer APK over the old one. Don’t uninstall first, because that erases your data.</p>
+            <p class="note"><a class="tap" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">Release notes and checksum on GitHub</a></p>
+          </div>
+          <div data-side="ios">
+            <h3 data-both>Coming soon to the App Store</h3>
+            <p class="sub">Leave your email and you’ll hear when TT launches. It’s used only for that.</p>
+            <p class="needs-js"><button id="launchOpen" class="button" type="button">Tell me when it launches</button></p>
+            <p class="note needs-js">Loads Google Forms on this page.</p>
+            <div id="launchForm" class="form-slot" hidden></div>
+            <noscript><p><a class="tap" href="https://docs.google.com/forms/d/e/1FAIpQLSfbGO5t-GyggaPuWAiY6LIDQ4UBlxZPgnMc1iMZIODhAuBNvA/viewform" target="_blank" rel="noopener noreferrer">Sign up on Google Forms</a></p></noscript>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="wrap" data-for="ios">
+      <div class="price">
+        <div><h2>What would you pay for TT Pro?</h2><p>The price isn’t set yet. Your answer helps decide it.</p></div>
         <div id="priceControls" class="needs-js">
           <div class="segmented" role="group" aria-label="Billing"><button type="button" data-cycle="Monthly" aria-pressed="true">Monthly</button><button type="button" data-cycle="Annual" aria-pressed="false">Annual</button></div>
           <div class="price-inputs">
@@ -228,33 +286,11 @@
           <p class="note">Loads Google Forms on this page. You submit it there.</p>
         </div>
         <div id="priceForm" class="form-slot" hidden></div>
-        <noscript><p><a href="https://docs.google.com/forms/d/e/1FAIpQLScDaTq0gc_rbEPxPoy6EsCXaOCTpPuy4llC1RSNZPvp836ZOQ/viewform" target="_blank" rel="noopener noreferrer">Answer on Google Forms</a></p></noscript>
+        <noscript><p><a class="tap" href="https://docs.google.com/forms/d/e/1FAIpQLScDaTq0gc_rbEPxPoy6EsCXaOCTpPuy4llC1RSNZPvp836ZOQ/viewform" target="_blank" rel="noopener noreferrer">Answer on Google Forms</a></p></noscript>
       </div>
     </section>
 
-    <section id="launch" class="band"><div class="wrap launch">
-      <h2 data-for="ios">Coming soon to the App Store</h2><h2 data-for="android">Download TT for Android</h2>
-      <div data-for="ios">
-        <p class="sub">Leave your email and you’ll hear when TT launches. It’s used only for that.</p>
-        <p class="needs-js"><button id="launchOpen" class="button" type="button">Tell me when it launches</button></p>
-        <p class="note needs-js">Loads Google Forms on this page.</p>
-        <div id="launchForm" class="form-slot" hidden></div>
-        <noscript><p><a href="https://docs.google.com/forms/d/e/1FAIpQLSfbGO5t-GyggaPuWAiY6LIDQ4UBlxZPgnMc1iMZIODhAuBNvA/viewform" target="_blank" rel="noopener noreferrer">Sign up on Google Forms</a></p></noscript>
-      </div>
-      <div data-for="android">
-        <p class="sub">Version 1.1.0 is free, about 53 MB, for Android 12 or later. It isn’t on Google Play, so you install the file yourself.</p>
-        <p><a class="button" href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download TT.apk</a></p>
-        <ol class="steps">
-          <li>On your Android phone, download TT.apk.</li>
-          <li>Open the file. If Android asks, allow your browser or file manager to install unknown apps.</li>
-          <li>Tap <strong>Install</strong>, then open TT.</li>
-        </ol>
-        <p class="note">TT doesn’t update itself. To update, install the newer APK over the old one. Don’t uninstall first, because that erases your data.</p>
-        <p class="note"><a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">Release notes and checksum on GitHub</a></p>
-      </div>
-    </div></section>
-
-    <section id="faq" class="wrap faq">
+    <section id="faq" class="band"><div class="wrap faq">
       <h2>Questions</h2>
       <details><summary>Do I give TT my normal email password?</summary><p>No. You create an App Password with your email provider and <span data-for="ios">TT keeps it in the iOS Keychain.</span><span data-for="android">TT stores it encrypted on your phone.</span> An App Password still opens the whole mailbox, but TT reads only the one folder you choose and never moves, deletes or marks emails as read.</p></details>
       <details><summary>Does it work without Gmail?</summary><p>Yes, with any mailbox that supports IMAP. The difference is trust: TT adds bank emails by itself only when Gmail confirms the sender. With a custom IMAP server, every bank email waits for your approval. You can also skip email and add spending by hand.</p></details>
@@ -264,11 +300,12 @@
       <details data-for="android"><summary>How do I get it?</summary><p><a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest/download/TT.apk">Download TT.apk</a> and open it on a phone with Android 12 or later. It’s free and isn’t on Google Play, so Android may ask you to allow your browser or file manager to install it. See the <a href="https://github.com/p-lay-er/The-tracker-pro-site/releases/latest" target="_blank" rel="noopener noreferrer">release notes</a>.</p></details>
       <details data-for="android"><summary>How do I update it?</summary><p>TT doesn’t update itself. Download the newer APK and install it over the old one. Don’t uninstall first: that erases your data, and the Android app has no backup or restore. You can export your records to Excel or CSV.</p></details>
       <p>Something else? <a href="https://www.linkedin.com/in/lay-p/" target="_blank" rel="noopener noreferrer">Message Lay on LinkedIn</a> or <a href="https://github.com/p-lay-er/The-tracker-pro-site/issues" target="_blank" rel="noopener noreferrer">open an issue on GitHub</a>.</p>
-    </section>
+    </div></section>
   </main>
   <dialog id="lightbox" class="lightbox" aria-label="Screenshot">
-    <img id="lightboxImage" src="assets/screenshots/overview.webp" alt="">
-    <div><button type="button" class="chip" id="lightboxPrev">Previous</button><span id="lightboxCaption"></span><button type="button" class="chip" id="lightboxNext">Next</button><button type="button" class="chip" id="lightboxClose">Close</button></div>
+    <button type="button" class="chip lightbox-close" id="lightboxClose">Close</button>
+    <img id="lightboxImage" src="assets/screenshots/transactions.webp" alt="">
+    <div><button type="button" class="chip" id="lightboxPrev">Previous</button><span id="lightboxCaption" aria-live="polite"></span><button type="button" class="chip" id="lightboxNext">Next</button></div>
   </dialog>
   <footer class="wrap footer">
     <p><strong>The-tracker (TT)</strong><br>Made for Indian bank accounts, cards and UPI.</p>

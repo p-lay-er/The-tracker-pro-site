@@ -13,7 +13,35 @@
   if (os !== 'ios' && os !== 'android') os = /Android/i.test(navigator.userAgent) ? 'android' : 'ios';
   root.dataset.os = os;
 
+  // What the visitor is holding. Computers are offered both apps; phones only the chosen one.
+  var agent = navigator.userAgent;
+  root.dataset.device = /Android/i.test(agent) ? 'android' : /iPhone|iPad|iPod/.test(agent) ? 'iphone' : 'desktop';
+
+  // The header menu on narrow screens.
+  function setUpMenu() {
+    var toggle = document.getElementById('menuButton');
+    var menu = document.getElementById('navMenu');
+    if (!toggle || !menu) return;
+    function set(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('open', open);
+    }
+    function isOpen() { return menu.classList.contains('open'); }
+    function outside(target) { return isOpen() && !menu.contains(target) && !toggle.contains(target); }
+    toggle.addEventListener('click', function () { set(!isOpen()); });
+    menu.addEventListener('click', function (event) { if (event.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      set(false);
+      toggle.focus();
+    });
+    document.addEventListener('pointerdown', function (event) { if (outside(event.target)) set(false); });
+    // Tabbing out of the menu closes it, so it never hides the focused element.
+    document.addEventListener('focusin', function (event) { if (outside(event.target)) set(false); });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    setUpMenu();
     var button = document.getElementById('themeToggle');
     if (!button) return;
     var system = matchMedia('(prefers-color-scheme: dark)');
